@@ -1,0 +1,21 @@
+ERROR: Row 7 | Customer ID: 101 | Duplicate customer ID
+ERROR: Row 8 | Customer ID:  | Invalid or missing customer ID
+ERROR: Row 9 | Customer ID: abc | Invalid or missing customer ID
+ERROR: Row 10 | Customer ID: -109 | Customer ID must be positive
+ERROR: Row 11 | Customer ID: 0 | Customer ID must be positive
+ERROR: Row 12 | Customer ID: 111 | Name is required
+ERROR: Row 13 | Customer ID: 112 | Email is required
+ERROR: Row 14 | Customer ID: 113 | Invalid email format
+ERROR: Row 15 | Customer ID: 114 | Invalid or missing age
+ERROR: Row 16 | Customer ID: 115 | Age must be between 1 and 120
+ERROR: Row 17 | Customer ID: 116 | Age must be between 1 and 120
+ERROR: Row 18 | Customer ID: 117 | Invalid or missing age
+ERROR: Row 19 | Customer ID: 118 | City is required
+ERROR: Row 20 | Customer ID: 119 | Name is required | Invalid email format | Age must be between 1 and 120 | City is required
+ERROR: Row 24 | Customer ID: 123 | Invalid or missing age
+ERROR: Row 25 | Customer ID: 124 | Invalid email format
+ERROR: Row 26 | Customer ID: 125 | Unexpected extra columns
+ERROR: Row 27 | Customer ID: 126 | City is required
+ERROR: Row 29 | Customer ID: 101 | Duplicate customer ID
+ERROR: Row 30 | Customer ID: 128 | Age must be between 1 and 120
+ERROR: Row 31 | Customer ID: 129 | Name is required | Email is required | Invalid or missing age | City is required

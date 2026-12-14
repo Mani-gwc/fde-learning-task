@@ -1,0 +1,65 @@
+[
+    {
+        "customer_id": 101,
+        "name": "Mani",
+        "email": "mani@gmail.com",
+        "age": 22,
+        "city": "Hosur"
+    },
+    {
+        "customer_id": 102,
+        "name": "Arun",
+        "email": "arun@gmail.com",
+        "age": 25,
+        "city": "Chennai"
+    },
+    {
+        "customer_id": 103,
+        "name": "Priya",
+        "email": "priya@gmail.com",
+        "age": 27,
+        "city": "Bengaluru"
+    },
+    {
+        "customer_id": 104,
+        "name": "Kumar",
+        "email": "kumar@gmail.com",
+        "age": 24,
+        "city": "Coimbatore"
+    },
+    {
+        "customer_id": 105,
+        "name": "Divya",
+        "email": "divya@gmail.com",
+        "age": 28,
+        "city": "Chennai"
+    },
+    {
+        "customer_id": 120,
+        "name": "Sanjay",
+        "email": "sanjay@gmail.com",
+        "age": 26,
+        "city": "Salem"
+    },
+    {
+        "customer_id": 121,
+        "name": "Nandhini",
+        "email": "nandhini@gmail.com",
+        "age": 1,
+        "city": "Chennai"
+    },
+    {
+        "customer_id": 122,
+        "name": "Senthil",
+        "email": "senthil@gmail.com",
+        "age": 120,
+        "city": "Madurai"
+    },
+    {
+        "customer_id": 127,
+        "name": "Joseph",
+        "email": "joseph@gmail.com",
+        "age": 30,
+        "city": "Trichy"
+    }
+]

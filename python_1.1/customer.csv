@@ -1,0 +1,31 @@
+customer_id,name,email,age,city
+101,Mani,mani@gmail.com,22,Hosur
+102,Arun,arun@gmail.com,25,Chennai
+103,Priya,PRIYA@GMAIL.COM,27,Bengaluru
+104,  Kumar  ,kumar@gmail.com,24,  Coimbatore  
+105,Divya,divya@gmail.com,28,Chennai
+101,Rahul,rahul@gmail.com,26,Salem
+,Sneha,sneha@gmail.com,23,Madurai
+abc,Karthik,karthik@gmail.com,26,Hosur
+-109,Vijay,vijay@gmail.com,30,Chennai
+0,Ajith,ajith@gmail.com,35,Trichy
+111,,surya@gmail.com,25,Salem
+112,Ravi,,28,Hosur
+113,Meena,meenagmail.com,24,Chennai
+114,Anitha,anitha@gmail.com,abc,Madurai
+115,Suresh,suresh@gmail.com,-5,Salem
+116,Ramesh,ramesh@gmail.com,150,Chennai
+117,Kavya,kavya@gmail.com,,Hosur
+118,Deepak,deepak@gmail.com,29,
+119,   ,invalid-email,-10,
+120,  Sanjay  ,  SANJAY@GMAIL.COM  ,26,  Salem  
+121,Nandhini,nandhini@gmail.com,1,Chennai
+122,Senthil,senthil@gmail.com,120,Madurai
+123,Vishal,vishal@gmail.com,25.5,Hosur
+124,Pooja,pooja@,24,Chennai
+125,Aravind,aravind@gmail.com,25,Hosur,ExtraValue
+126,Keerthi,keerthi@gmail.com,23
+127,Joseph,joseph@gmail.com,30,Trichy
+0101,Raj,raj@gmail.com,26,Salem
+128,David,david@gmail.com,0,Hosur
+129,   ,   ,   ,   
