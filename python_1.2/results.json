@@ -1,19 +1,19 @@
 {
     "total_requests_per_test": 50,
-    "max_concurrent": 10,
+    "max_concurrent": 25,
     "sequential": {
         "total": 50,
         "successful": 50,
         "failed": 0,
-        "duration_seconds": 10.9711
+        "duration_seconds": 10.8821
     },
     "concurrent": {
         "total": 50,
         "successful": 50,
         "failed": 0,
-        "duration_seconds": 1.2012
+        "duration_seconds": 0.5952
     },
-    "speedup": 9.13,
-    "time_saved_seconds": 9.7699,
+    "speedup": 18.28,
+    "time_saved_seconds": 10.287,
     "target_achieved": true
 }
