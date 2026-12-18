@@ -1,8 +1,25 @@
-# FDE Day 4 - FastAPI Customer Management API
+# FDE Day 5 - FastAPI, GraphQL, API Versioning and Testing
 
-Learning-oriented REST and GraphQL API for curriculum topics 2.1 and basic 2.2.
+Learning-oriented customer API for curriculum topics 2.1, 2.2, and 2.3.
 
 ## Architecture
+
+```text
+fastapi_2.1/
+├── main.py
+├── dependencies.py
+├── exceptions.py
+├── graphql_api.py
+├── verify_api.py
+├── routes/
+├── schemas/
+├── services/
+├── repositories/
+├── tests/
+├── .vscode/
+├── requirements.txt
+└── README.md
+```
 
 - `main.py` creates the application, middleware, CORS, exception handlers, and routers.
 - `dependencies.py` provides the shared repository, service, API-key auth, and GraphQL context.
@@ -11,8 +28,11 @@ Learning-oriented REST and GraphQL API for curriculum topics 2.1 and basic 2.2.
 - `schemas/customer.py` contains Pydantic V2 input and response schemas.
 - `services/customer.py` contains customer business rules.
 - `repositories/customer.py` contains lock-protected in-memory storage and ID generation.
-- `graphql_api.py` defines the read-only Strawberry schema and resolvers.
-- `requirements.txt` pins the runtime dependencies.
+- `graphql_api.py` defines the Strawberry query and mutation resolvers.
+- `tests/` contains isolated pytest coverage for REST, auth, GraphQL,
+  versioning, and service behavior.
+- `requirements.txt` pins runtime and testing dependencies.
+- `.vscode/launch.json` provides portable Uvicorn and pytest debug profiles.
 - `.gitignore` excludes virtual environments, caches, and local secrets.
 - `README.md` documents setup, usage, and verification.
 
@@ -81,9 +101,69 @@ query {
 }
 ```
 
-This is a basic read-only GraphQL implementation, not complete Topic 2.2 coverage.
+GraphQL supports field selection and uses the same repository as REST.
+
+Create a customer with direct mutation arguments:
+
+```graphql
+mutation {
+  createCustomer(
+    name: "Mani"
+    email: "mani@example.com"
+    age: 22
+    city: "Hosur"
+  ) {
+    id
+    name
+    email
+  }
+}
+```
+
+Mutation input is validated with the existing Pydantic `CustomerCreate` model.
+Invalid input returns a GraphQL error, and duplicate email addresses return an
+email conflict error. A missing customer also returns a GraphQL error.
+
+## API versioning
+
+Both versions use the same customer service and repository. V1 preserves the
+original response shape:
+
+```json
+{
+  "id": 1,
+  "name": "Demo Customer",
+  "email": "demo@example.com",
+  "age": 22,
+  "city": "Hosur"
+}
+```
+
+V2 changes only the response names for the individual customer endpoint:
+
+```json
+{
+  "customer_id": 1,
+  "full_name": "Demo Customer",
+  "email": "demo@example.com",
+  "age": 22,
+  "city": "Hosur"
+}
+```
+
+V1 consumers continue to receive `id` and `name`; V2 consumers receive
+`customer_id` and `full_name`.
 
 ## Verification
+
+Run the complete automated test suite without a manually running server:
+
+```powershell
+cd D:\Learn\fastapi_2.1
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The complete Pytest suite result was **19 passed, 0 failed**.
 
 With the server running on port 8002, execute the reproducible verification
 script from the project directory:
@@ -114,6 +194,7 @@ The result was **45/45 checks passed**.
 | v1/v2 response contracts | Exact response fields | Exact response fields | PASS |
 | GraphQL query and field selection | 200 with selected fields only | 200 with selected fields only | PASS |
 | REST/GraphQL shared storage | REST-created customer visible in GraphQL | Customer visible | PASS |
+| GraphQL mutation and errors | Create, validation, duplicate, and missing-customer behavior | Correct GraphQL results/errors | PASS |
 | DELETE and deleted customer retrieval | 204 with empty body, then 404 | 204 empty body, then 404 | PASS |
 
 ## Concepts learned
@@ -123,7 +204,9 @@ The result was **45/45 checks passed**.
 - FastAPI dependency injection
 - API-key authentication and centralized exceptions
 - Middleware, CORS, and API versioning
-- Basic Strawberry GraphQL and field selection
+- Strawberry GraphQL queries, mutations, validation, and field selection
+- Pytest fixtures, FastAPI `TestClient`, dependency overrides, and mocks
+- VS Code debug profiles for Uvicorn and Pytest
 
 ## Known limitations
 
@@ -131,5 +214,6 @@ The result was **45/45 checks passed**.
 - A single process is supported; this is not multi-worker persistence.
 - API-key authentication is intentionally simple and is not a user/session
   authentication system.
-- GraphQL is read-only and intentionally omits subscriptions, mutations,
-  federation, and advanced infrastructure.
+- GraphQL intentionally omits subscriptions, federation, authentication
+  beyond the shared API key, and advanced infrastructure.
+- The test suite uses in-memory state and resets it for each test.

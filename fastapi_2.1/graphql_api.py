@@ -1,9 +1,11 @@
 from typing import Any
 
 import strawberry
+from pydantic import ValidationError
 from strawberry.types import Info
 
 from exceptions import CustomerNotFoundError, DuplicateEmailError
+from schemas.customer import CustomerCreate
 from services.customer import CustomerService
 
 
@@ -42,4 +44,35 @@ class Query:
             ) from exc
 
 
-schema = strawberry.Schema(query=Query)
+@strawberry.type
+class Mutation:
+    @strawberry.mutation
+    def create_customer(
+        self,
+        info: Info,
+        name: str,
+        email: str,
+        age: int,
+        city: str,
+    ) -> Customer:
+        try:
+            customer = CustomerCreate.model_validate(
+                {
+                    "name": name,
+                    "email": email,
+                    "age": age,
+                    "city": city,
+                }
+            )
+            return Customer(**get_service(info).create_customer(customer))
+        except ValidationError as exc:
+            raise strawberry.exceptions.GraphQLError(
+                "Invalid customer data"
+            ) from exc
+        except DuplicateEmailError as exc:
+            raise strawberry.exceptions.GraphQLError(
+                "Email conflict"
+            ) from exc
+
+
+schema = strawberry.Schema(query=Query, mutation=Mutation)

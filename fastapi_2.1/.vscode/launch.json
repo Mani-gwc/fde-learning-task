@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FastAPI: Debug Uvicorn",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8002",
+        "--reload"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "CUSTOMER_API_KEY": "local-development-key"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "Pytest: Debug Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "-s",
+        "tests"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "CUSTOMER_API_KEY": "test-api-key"
+      },
+      "justMyCode": true
+    }
+  ]
+}

@@ -44,4 +44,5 @@ def api_key_auth(
 
 
 def get_graphql_context(request: Request) -> dict[str, CustomerService]:
-    return {"service": get_customer_service(get_repository())}
+    customer_repository = request.app.state.customer_repository
+    return {"service": get_customer_service(customer_repository)}

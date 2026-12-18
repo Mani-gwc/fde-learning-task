@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from strawberry.fastapi import GraphQLRouter
 
-from dependencies import api_key_auth, get_graphql_context
+from dependencies import api_key_auth, get_graphql_context, repository
 from exceptions import CustomerNotFoundError, DuplicateEmailError
 from graphql_api import schema
 from routes.customer import v1_router, v2_router
@@ -14,6 +14,7 @@ app = FastAPI(
     description="A learning-oriented REST and GraphQL customer API.",
     version="1.0.0",
 )
+app.state.customer_repository = repository
 
 
 @app.exception_handler(CustomerNotFoundError)
